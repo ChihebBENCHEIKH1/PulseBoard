@@ -30,6 +30,12 @@ const routes: RouteRecordRaw[] = [
                 component: () => import('@/pages/workflows/WorkflowRuns.vue'),
                 meta: { title: 'Run History', requiresAuth: true },
             },
+            {
+                path: 'workflows/:id/runs/:runId',
+                name: 'workflow.run.detail',
+                component: () => import('@/pages/workflows/WorkflowRunDetail.vue'),
+                meta: { title: 'Run Detail', requiresAuth: true },
+            },
         ],
     },
     {
