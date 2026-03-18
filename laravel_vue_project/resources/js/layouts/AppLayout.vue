@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
+import { useAuthStore } from '@/stores/auth';
 
 const sidebarOpen = ref(false);
 const route = useRoute();
+const auth = useAuthStore();
+
+onMounted(() => {
+    auth.fetchUser();
+});
 
 const navigation = [
     { name: 'Dashboard', to: '/', icon: 'chart-bar' },
@@ -51,6 +57,19 @@ const navigation = [
                     {{ item.name }}
                 </RouterLink>
             </nav>
+
+            <!-- User section -->
+            <div class="border-t border-gray-800 px-3 py-4">
+                <div class="flex items-center justify-between px-3">
+                    <span class="truncate text-sm text-gray-400">{{ auth.user?.name }}</span>
+                    <button
+                        class="text-sm text-gray-500 transition-colors hover:text-red-400"
+                        @click="auth.logout()"
+                    >
+                        Logout
+                    </button>
+                </div>
+            </div>
         </aside>
 
         <!-- Main content -->

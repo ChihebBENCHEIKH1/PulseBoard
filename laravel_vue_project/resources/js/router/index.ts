@@ -59,6 +59,16 @@ const router = createRouter({
 
 router.beforeEach((to) => {
     document.title = `${to.meta.title ?? 'FlowForge'} — FlowForge`;
+
+    const token = localStorage.getItem('token');
+
+    if (to.meta.requiresAuth && !token) {
+        return { name: 'login' };
+    }
+
+    if (to.meta.guest && token) {
+        return { name: 'dashboard' };
+    }
 });
 
 export default router;
