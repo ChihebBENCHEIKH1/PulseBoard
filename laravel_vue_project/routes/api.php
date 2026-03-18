@@ -4,8 +4,13 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\WorkflowController;
 use App\Http\Controllers\Api\WorkflowEdgeController;
 use App\Http\Controllers\Api\WorkflowNodeController;
+use App\Http\Controllers\Api\WebhookController;
 use App\Http\Controllers\Api\WorkflowRunController;
 use Illuminate\Support\Facades\Route;
+
+// Public webhook endpoint — rate limited, no auth required
+Route::match(['GET', 'POST', 'PUT'], 'webhooks/{workflowId}/{token}', [WebhookController::class, 'handle'])
+    ->middleware('throttle:60,1');
 
 Route::prefix('auth')->group(function () {
     Route::post('register', [AuthController::class, 'register']);
